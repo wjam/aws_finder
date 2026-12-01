@@ -26,7 +26,8 @@
     {
       matchManagers: ["github-actions"],
       matchUpdateTypes: ["minor", "patch"],
-      groupName: "github-actions minor-update"
+      groupName: "github-actions minor-update",
+      "automerge": true,
     },
 
     // ---------- gomod ----------
@@ -37,7 +38,8 @@
     {
       matchManagers: ["gomod"],
       matchUpdateTypes: ["minor", "patch"],
-      groupName: "gomod minor-update"
+      groupName: "gomod minor-update",
+      "automerge": true,
     },
     {
       groupName: "Go Runtime environment",

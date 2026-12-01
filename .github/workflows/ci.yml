@@ -39,25 +39,3 @@ jobs:
           advanced-security: 'false'
           persona: auditor
           annotations: 'true'
-
-  dependabot:
-    needs:
-      - build
-    name: Auto-merge PR
-    runs-on: ubuntu-latest
-    permissions:
-      pull-requests: write # Required to automatically merge PR
-      contents: write # Required to automatically merge PR
-    if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' }}
-    steps:
-      - name: Dependabot metadata
-        id: metadata
-        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
-        with:
-          github-token: "${{ secrets.GITHUB_TOKEN }}"
-      - name: Enable auto-merge for Dependabot PRs
-        if: ${{steps.metadata.outputs.update-type == 'version-update:semver-patch' || steps.metadata.outputs.update-type == 'version-update:semver-minor'}}
-        run: gh pr merge --auto --merge "$PR_URL"
-        env:
-          PR_URL: ${{github.event.pull_request.html_url}}
-          GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
