@@ -1,6 +1,6 @@
 module github.com/wjam/flac-check/tools/golangci-lint
 
-go 1.27.4
+go 1.27.5
 
 tool github.com/golangci/golangci-lint/v2/cmd/golangci-lint
 
